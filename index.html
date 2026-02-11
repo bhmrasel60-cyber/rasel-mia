@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Compact Control</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; display: flex; height: 100vh; overflow: hidden; }
+        
+        /* মেনু বারকে আরও সরু (Narrow) করা হয়েছে */
+        .sidebar { 
+            width: 60px; /* একদম চিকন সাইজ */
+            background: #1a1a1a; 
+            color: white; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center;
+            transition: width 0.3s;
+            z-index: 10;
+        }
+
+        /* মাউস নিলে চাইলে একটু বড় হতে পারে, না চাইলে এই অংশ বাদ দিতে পারেন */
+        .sidebar:hover { width: 140px; }
+
+        .sidebar a { 
+            width: 100%;
+            padding: 20px 0; 
+            color: #ccc; 
+            text-decoration: none; 
+            text-align: center;
+            font-size: 12px;
+            border-bottom: 1px solid #333;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .sidebar a:hover { background: #3498db; color: white; }
+        .sidebar a.active { background: #3498db; color: white; }
+
+        .icon { font-size: 20px; display: block; margin-bottom: 5px; }
+
+        /* মেইন উইন্ডো */
+        .content-area { flex-grow: 1; background: white; }
+        iframe { width: 100%; height: 100%; border: none; }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <a href="index.html" target="view-frame" title="Home" class="active">
+            <span class="icon">🏠</span> Home
+        </a>
+        <a href="about.html" target="view-frame" title="About">
+            <span class="icon">ℹ️</span> About
+        </a>
+        <a href="contact.html" target="view-frame" title="Contact">
+            <span class="icon">📞</span> Contact
+        </a>
+        <a href="#" onclick="window.location.reload();" title="Reload" style="margin-top: auto; border-top: 1px solid #333;">
+            <span class="icon">🔄</span>
+        </a>
+    </div>
+
+    <div class="content-area">
+        <iframe name="view-frame" src="index.html"></iframe>
+    </div>
+
+    <script>
+        const links = document.querySelectorAll('.sidebar a');
+        links.forEach(link => {
+            link.addEventListener('click', function() {
+                links.forEach(l => l.classList.remove('active'));
+                if(this.getAttribute('href') !== "#") {
+                    this.classList.add('active');
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
